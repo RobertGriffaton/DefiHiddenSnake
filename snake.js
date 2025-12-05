@@ -44,7 +44,7 @@ export class SnakeGame {
     init() {
         // Create DOM structure - Modified for Terminal integration
         this.container.classList.add('snake-game-container');
-        // We only inject the canvas and overlay, not the header/score which are external now
+        // We only inject the canvas and overlay, not the header/score which are external now on va faire semblant d'écrire parce que le cadreur filme et prend en photo donc faut faire semblant jusqu'a ce qu'il arrete le gros plan sur le plac
         this.container.innerHTML = `
             <canvas class="snake-canvas" width="${this.options.canvasWidth}" height="${this.options.canvasHeight}" tabindex="0"></canvas>
             <div class="snake-overlay">
