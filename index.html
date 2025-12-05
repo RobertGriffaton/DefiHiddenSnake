@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>root@ndi-2025: ~/games/snake</title>
+    <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <div class="term-btn close"></div>
+                <div class="term-btn min"></div>
+                <div class="term-btn max"></div>
+            </div>
+            <div class="terminal-title">root@ndi-2025: ~/games/snake</div>
+        </div>
+        <div class="terminal-body">
+            <div class="command-line">
+                <span class="prompt">root@ndi-2025:~$</span>
+                <span class="command">cd games/snake</span>
+            </div>
+            <div class="command-line">
+                <span class="prompt">root@ndi-2025:~/games/snake$</span>
+                <span class="command">./hidden_snake.sh --fullscreen</span>
+            </div>
+            <div class="command-line">
+                <span class="command" style="color: #aaa;">> Initializing graphics engine... [OK]</span>
+            </div>
+            <div class="command-line">
+                <span class="command" style="color: #aaa;">> Loading assets (Tux, MS_Food)... [OK]</span>
+            </div>
+            <div class="command-line">
+                <span class="command" style="color: #aaa;">> Launching Game Interface...</span>
+            </div>
+
+            <!-- Game Container -->
+            <div id="hidden-snake-game"></div>
+
+            <div class="terminal-status-bar">
+                <span>PID: 1337</span>
+                <span>Score: <span id="term-score">0</span></span>
+            </div>
+            
+            <div class="command-line" style="margin-top: 10px;">
+                <span class="prompt">root@ndi-2025:~/games/snake$</span>
+                <span class="cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { SnakeGame } from './snake.js';
+
+        // Initialize the game
+        const game = new SnakeGame('hidden-snake-game', {
+            canvasWidth: 600,
+            canvasHeight: 400,
+            speed: 100,
+            gridSize: 20
+        });
+
+        // Link external score display to game
+        // We need to monkey-patch or modify snake.js to update #term-score
+        // For now, let's just let snake.js handle its internal score, 
+        // but we can add a listener or observer if needed.
+        // Actually, let's modify snake.js slightly to target this external score if present.
+    </script>
+</body>
+</html>
